@@ -6,7 +6,7 @@ const html = document.documentElement;
 html.classList.add('js');
 const HERO = html.dataset.hero;
 const celu = matchMedia('(max-width: 767px)');
-const usd = (n) => 'USD ' + Math.round(n).toLocaleString('es-UY');
+const usd = (n) => 'U$S ' + Math.round(n).toLocaleString('es-UY');
 
 /* ——— punto del faro: centro de la linterna de la i ——— */
 function centroFaro(svg, caja) {
@@ -29,13 +29,11 @@ ajustarMarca(); document.fonts.ready.then(ajustarMarca); addEventListener('resiz
 const intro = $('#intro');
 function abrir() { html.classList.add('abierto'); }
 if (html.classList.contains('con-intro')) {
-  const p = centroFaro($('.intro__marca .marca__i'), intro);
-  intro.style.setProperty('--ix', p.x + 'px'); intro.style.setProperty('--iy', p.y + 'px');
   const img = $(`.hero-${HERO} img`);
   const listoImg = img.complete ? Promise.resolve() : new Promise(r => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); });
   Promise.race([Promise.all([document.fonts.ready, listoImg]), new Promise(r => setTimeout(r, 2200))]).then(() => {
-    // la intro ya corre por CSS; abrimos el hero cuando el haz empieza a barrer
-    setTimeout(abrir, celu.matches ? 900 : 1150);
+    // la intro corre por CSS; el hero entra mientras baja el agua
+    setTimeout(abrir, celu.matches ? 800 : 950);
   });
   intro.addEventListener('animationend', (e) => {
     if (e.target !== intro || e.animationName !== 'introFuera') return;
@@ -44,15 +42,9 @@ if (html.classList.contains('con-intro')) {
   setTimeout(() => { intro.classList.add('listo'); html.classList.remove('con-intro'); abrir(); }, 4200);
 } else abrir();
 
-/* ——— HERO A: cada vuelta del faro trae otra foto ——— */
+/* ——— HERO A: el agua de la pileta sube y trae otra foto ——— */
 if (HERO === 'a') {
-  const hero = $('.hero-a'), haz = $('#hazA'), fotos = $$('.hero-a__foto');
-  const ubicar = () => {
-    const p = centroFaro($('#marcaA .marca__i'), hero);
-    [hero, haz].forEach(el => { el.style.setProperty('--fx', p.x + 'px'); el.style.setProperty('--fy', p.y + 'px'); });
-    fotos.forEach(f => { f.style.setProperty('--fx', p.x + 'px'); f.style.setProperty('--fy', p.y + 'px'); });
-  };
-  document.fonts.ready.then(ubicar); addEventListener('resize', ubicar, { passive: true });
+  const hero = $('.hero-a'), fotos = $$('.hero-a__foto');
   let i = 0, enPantalla = true;
   new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; }).observe(hero);
   // precargar las otras fotos después de abrir
@@ -61,11 +53,9 @@ if (HERO === 'a') {
     if (!enPantalla || document.hidden || !html.classList.contains('abierto')) return;
     const sig = fotos[(i + 1) % fotos.length], act = fotos[i];
     const im = sig.querySelector('img'); if (!im.complete) return;
-    const ang = getComputedStyle(haz).getPropertyValue('--g') || '0deg';
-    sig.style.setProperty('--g', ang);
     sig.classList.remove('es-base'); void sig.offsetWidth; sig.classList.add('entra');
     sig.addEventListener('animationend', function fin(e) {
-      if (e.target !== sig) return; sig.removeEventListener('animationend', fin);
+      if (e.target !== sig || e.animationName !== 'sube') return; sig.removeEventListener('animationend', fin);
       act.classList.remove('es-base', 'entra'); sig.classList.remove('entra'); sig.classList.add('es-base');
     });
     i = (i + 1) % fotos.length;
@@ -74,14 +64,14 @@ if (HERO === 'a') {
 
 /* ——— la píldora del panel no tapa el hero ni el plano ——— */
 { const vis = new Map();
-  const obs = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); html.classList.toggle('pill-fuera', [...vis.entries()].some(([el, v]) => v && (el.id !== 'mapa' || celu.matches))); }, { threshold: 0.05 });
+  const obs = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); html.classList.toggle('pill-fuera', [...vis.entries()].some(([el, v]) => v)); }, { threshold: 0.05 });
   obs.observe($(`.hero-${HERO}`)); obs.observe($('#mapa')); }
 
 /* ——— barra: aparece al pasar el hero ——— */
 const barra = $('#barra');
 new IntersectionObserver(([e]) => barra.classList.toggle('ver', !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0.02 }).observe($(`.hero-${HERO}`));
 
-/* ——— firma: el haz descubre cada bloque ——— */
+/* ——— firma: el agua baja y destapa cada bloque ——— */
 const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.18 });
 $$('.rv').forEach(el => { io.observe(el); el.addEventListener('transitionend', () => el.classList.contains('visto') && el.classList.add('fin')); });
 new MutationObserver(ms => ms.forEach(m => m.target.classList.contains('visto') && setTimeout(() => m.target.classList.add('fin'), 1300))).observe(document.body, { subtree: true, attributeFilter: ['class'] });
@@ -206,8 +196,9 @@ function pintar() {
     b.setAttribute('aria-label', `${b.dataset.id.startsWith('s') ? 'Suite familiar ' + b.dataset.id.slice(1) : 'Habitación ' + b.dataset.id.slice(1)}: ${ok ? 'libre' : 'ocupada'}`);
   });
   const r = $('#resumen');
-  if (st.a && st.b) { const n = fNum(st.b) - fNum(st.a); r.innerHTML = `${fTxt(st.a)} → ${fTxt(st.b)} · ${n} noches · <em>${libres} libres</em>`; }
-  else r.innerHTML = `Llegada ${fTxt(st.a)} · <em>ahora tocá la salida</em>`;
+  if (st.a && st.b) { const n = fNum(st.b) - fNum(st.a); r.innerHTML = `<span>${fTxt(st.a)} → ${fTxt(st.b)}</span> · <span>${n} noches · <em>${libres} libres</em></span>`; }
+  else r.innerHTML = `<span>Llegada ${fTxt(st.a)}</span> · <span><em>ahora tocá la salida</em></span>`;
+  const inv = $('#invita'); if (inv && ficha.hidden) { inv.textContent = st.b ? 'Tocá una habitación con luz' : 'Elegí la noche de salida'; inv.classList.remove('fuera'); }
 }
 
 // ficha sobre el plano
@@ -234,10 +225,11 @@ habsBox.addEventListener('click', (e) => {
 });
 $('#fichaX').addEventListener('click', cerrarFicha);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ficha.hidden) cerrarFicha(); });
-$('#mapa').addEventListener('click', (e) => { if (!ficha.hidden && !e.target.closest('.ficha, .hab')) cerrarFicha(); });
+document.addEventListener('click', (e) => { if (!ficha.hidden && !e.target.closest('.ficha, .hab, .kit-modal, .kit-overlay, [class*="kit-"]')) cerrarFicha(); });
 $('#fichaCta').addEventListener('click', () => E && E.abrir({ habitacion: st.hab, llegada: st.a, salida: st.b }));
 
 pintar();
+requestAnimationFrame(() => { const d = tira.querySelector(`[data-f="${st.a}"]`); if (d) tira.scrollLeft = d.offsetLeft - tira.offsetLeft - 8; });
 // invitación: las libres laten de a una cuando el plano entra en pantalla
 new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return; o.disconnect();

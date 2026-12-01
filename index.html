@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:image" content="https://posada-paradiso.vercel.app/img/og.jpg?v=1">
+<meta property="og:image" content="https://posada-paradiso.vercel.app/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -14,7 +14,7 @@
 <meta property="og:title" content="Posada Paradiso · La primera posada de José Ignacio">
 <meta property="og:description" content="20 habitaciones con terraza, pileta y el Puesto. Elegí tus noches y reservá directo.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://posada-paradiso.vercel.app/img/og.jpg?v=1">
+<meta name="twitter:image" content="https://posada-paradiso.vercel.app/img/og.jpg?v=2">
 <title>Posada Paradiso · La primera posada del pueblo de José Ignacio</title>
 <meta name="description" content="20 habitaciones con terraza, pileta y el Puesto Paradiso, a metros del mar y dentro del pueblo de José Ignacio. Elegí tus noches y reservá directo.">
 <meta name="theme-color" content="#0E1B2C">
@@ -26,7 +26,7 @@
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&q.get('intro')!=='0')d.classList.add('con-intro');})();
 </script>
 <link rel="stylesheet" href="kit/kit.css?v=1">
-<link rel="stylesheet" href="css/paradiso.css?v=3">
+<link rel="stylesheet" href="css/paradiso.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -41,10 +41,9 @@
   </defs>
 </svg>
 
-<!-- INTRO: el faro se prende, el haz barre la noche y abre la página -->
+<!-- INTRO: el logo sobre el agua de la pileta; el agua baja y deja ver la posada -->
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__noche"></div>
-  <div class="intro__haz"></div>
+  <div class="intro__agua"></div>
   <div class="intro__in"><p class="marca intro__marca"><span>Parad</span><svg class="marca__i"><use href="#faro"/></svg><span>so</span></p>
   <p class="intro__bajada">Pueblo de José Ignacio</p></div>
 </div>
@@ -62,7 +61,6 @@
       <picture class="hero-a__foto"><source media="(max-width: 767px)" srcset="img/h-m2.webp"><img src="img/h-d3.webp" width="1440" height="754" alt="La pileta y las reposeras frente a las habitaciones" loading="lazy"></picture>
       <picture class="hero-a__foto"><source media="(max-width: 767px)" srcset="img/h-m3.webp"><img src="img/h-d1.webp" width="1088" height="784" alt="Las terrazas de la posada sobre el jardín" loading="lazy"></picture>
     </div>
-    <div class="hero-a__haz" id="hazA" aria-hidden="true"></div>
     <div class="hero-a__velo" aria-hidden="true"></div>
     <div class="hero-a__txt">
       <p class="kicker kicker--claro"><span class="guion" aria-hidden="true"></span>La primera posada del pueblo de José Ignacio</p>
@@ -169,12 +167,12 @@
       </header>
     </div>
     <div class="pueblo__fila rv" id="pueblo-fila">
-      <figure class="pf pf--pileta"><img src="img/g-pileta.webp" width="1400" height="956" alt="La pileta rodeada de reposeras y jardín" loading="lazy"><figcaption>La pileta, en el medio del jardín</figcaption></figure>
+      <figure class="pf pf--pileta"><img src="img/g-pileta.webp" srcset="img/g-pileta-700.webp 700w, img/g-pileta.webp 1400w" sizes="(min-width:1100px) 760px, 78vw" width="1400" height="956" alt="La pileta rodeada de reposeras y jardín" loading="lazy"><figcaption>La pileta, en el medio del jardín</figcaption></figure>
       <figure class="pf pf--faro"><img src="img/g-faro.webp" width="800" height="1066" alt="El faro de José Ignacio contra el cielo" loading="lazy"><figcaption>El faro, a unas cuadras</figcaption></figure>
       <figure class="pf pf--desayuno"><img src="img/g-desayuno.webp" width="900" height="1125" alt="Desayuno servido en una mesa junto a la pileta" loading="lazy"><figcaption>El desayuno, al lado del agua</figcaption></figure>
       <figure class="pf pf--playa"><img src="img/g-playa.webp" width="1200" height="810" alt="La playa con médanos y el mar calmo" loading="lazy"><figcaption>La playa Mansa, a 150 m</figcaption></figure>
       <figure class="pf pf--barco"><img src="img/g-barco.webp" width="900" height="1200" alt="Barco de pescadores rojo en la orilla" loading="lazy"><figcaption>Los barcos de los pescadores</figcaption></figure>
-      <figure class="pf pf--bar"><img src="img/bar.webp" width="900" height="611" alt="La barra del Puesto Paradiso" loading="lazy"><figcaption>El Puesto Paradiso · todos los días desde las 20:00 hs</figcaption></figure>
+      <figure class="pf pf--bar"><img src="img/bar.webp" width="900" height="611" alt="La barra del Puesto Paradiso" loading="lazy"><figcaption>El Puesto Paradiso, de noche</figcaption></figure>
       <figure class="pf pf--galeria"><img src="img/g-galeria.webp" width="900" height="1125" alt="Galería techada con reposeras de madera" loading="lazy"><figcaption>La galería para la siesta</figcaption></figure>
     </div>
     <div class="envase pueblo__pie rv">
@@ -192,6 +190,6 @@
   </div>
 </footer>
 
-<script type="module" src="js/paradiso.js?v=3"></script>
+<script type="module" src="js/paradiso.js?v=4"></script>
 </body>
 </html>
