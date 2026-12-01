@@ -1,4 +1,4 @@
-import { initKit } from '../kit/kit.js?v=1';
+import { initKit } from '../kit/kit.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -65,7 +65,7 @@ if (HERO === 'a') {
 /* ——— la píldora del panel no tapa el hero ni el plano ——— */
 { const vis = new Map();
   const obs = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); html.classList.toggle('pill-fuera', [...vis.entries()].some(([el, v]) => v)); }, { threshold: 0.05 });
-  obs.observe($(`.hero-${HERO}`)); obs.observe($('#mapa')); }
+  obs.observe($(`.hero-${HERO}`)); obs.observe($('#mapa')); obs.observe($('#noches')); obs.observe($('.pie')); }
 
 /* ——— barra: aparece al pasar el hero ——— */
 const barra = $('#barra');
@@ -142,8 +142,7 @@ tira.addEventListener('click', (e) => {
   const f = b.dataset.f;
   if (!st.a || (st.a && st.b) || f <= st.a) { st.a = f; st.b = null; }
   else st.b = f;
-  if (st.a && st.b) cerrarFicha();
-  pintar();
+  if (st.a && st.b) { cerrarFicha(); ondear(); } else pintar();
 });
 // arrastre con el mouse
 { let x0 = 0, s0 = 0, abajo = false;
@@ -201,6 +200,12 @@ function pintar() {
   const inv = $('#invita'); if (inv && ficha.hidden) { inv.textContent = st.b ? 'Tocá una habitación con luz' : 'Elegí la noche de salida'; inv.classList.remove('fuera'); }
 }
 
+function ondear() {
+  const pil = $('.mapa__pileta'), mapa = $('#mapa'); pintar();
+  const c = pil.getBoundingClientRect(), cx = c.left + c.width / 2, cy = c.top + c.height / 2, diag = Math.hypot(mapa.clientWidth, mapa.clientHeight) / 2;
+  pil.classList.remove('ondea'); void pil.offsetWidth; pil.classList.add('ondea');
+  $$('.hab.libre', habsBox).forEach(b => { const r = b.getBoundingClientRect(); const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy) / diag; b.style.setProperty('--dl', (0.1 + d * 0.55).toFixed(2) + 's'); b.classList.remove('moja'); void b.offsetWidth; b.classList.add('moja'); });
+}
 // ficha sobre el plano
 const ficha = $('#ficha');
 function abrirFicha(id) {
@@ -225,7 +230,7 @@ habsBox.addEventListener('click', (e) => {
 });
 $('#fichaX').addEventListener('click', cerrarFicha);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ficha.hidden) cerrarFicha(); });
-document.addEventListener('click', (e) => { if (!ficha.hidden && !e.target.closest('.ficha, .hab, .kit-modal, .kit-overlay, [class*="kit-"]')) cerrarFicha(); });
+document.addEventListener('click', (e) => { if (ficha.hidden || e.target.closest('.ficha, .hab, [role=dialog], dialog')) return; cerrarFicha(); });
 $('#fichaCta').addEventListener('click', () => E && E.abrir({ habitacion: st.hab, llegada: st.a, salida: st.b }));
 
 pintar();
