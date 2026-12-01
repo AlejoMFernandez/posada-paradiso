@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:image" content="https://posada-paradiso.vercel.app/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Posada Paradiso: elegí tus noches y reservá directo">
+<meta property="og:url" content="https://posada-paradiso.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Posada Paradiso">
+<meta property="og:title" content="Posada Paradiso · La primera posada de José Ignacio">
+<meta property="og:description" content="20 habitaciones con terraza, pileta y el Puesto. Elegí tus noches y reservá directo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://posada-paradiso.vercel.app/img/og.jpg?v=1">
+<title>Posada Paradiso · La primera posada del pueblo de José Ignacio</title>
+<meta name="description" content="20 habitaciones con terraza, pileta y el Puesto Paradiso, a metros del mar y dentro del pueblo de José Ignacio. Elegí tus noches y reservá directo.">
+<meta name="theme-color" content="#0E1B2C">
+<link rel="icon" href="img/faro.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function(){var q=new URLSearchParams(location.search),d=document.documentElement;d.dataset.hero='a';
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&q.get('intro')!=='0')d.classList.add('con-intro');})();
+</script>
+<link rel="stylesheet" href="kit/kit.css?v=1">
+<link rel="stylesheet" href="css/paradiso.css?v=3">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="faro" viewBox="0 0 24 84">
+      <path d="M12 0 19 8H5Z"/>
+      <rect x="6.5" y="9" width="11" height="9" rx="1" class="faro-luz"/>
+      <rect x="3" y="18.5" width="18" height="3.2" rx="1"/>
+      <path d="M6 23h12l3 61H3Z"/>
+      <path d="M5.6 36 18.4 30v6L5.3 42Zm-.7 17 14.8-7v6L4.6 59Zm-.8 17 16.4-7.6v6L3.8 76Z" class="faro-raya"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- INTRO: el faro se prende, el haz barre la noche y abre la página -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__noche"></div>
+  <div class="intro__haz"></div>
+  <div class="intro__in"><p class="marca intro__marca"><span>Parad</span><svg class="marca__i"><use href="#faro"/></svg><span>so</span></p>
+  <p class="intro__bajada">Pueblo de José Ignacio</p></div>
+</div>
+
+<header class="barra" id="barra">
+  <a class="barra__marca marca" href="#top" aria-label="Posada Paradiso, inicio"><span>Parad</span><svg class="marca__i"><use href="#faro"/></svg><span>so</span></a>
+  <a class="btn btn--rojo barra__cta" href="#plano">Reservá</a>
+</header>
+
+<main id="top">
+  <!-- HERO A · el faro del logo cambia la foto con cada pasada -->
+  <section class="hero hero-a" aria-label="Posada Paradiso">
+    <div class="hero-a__fotos" id="fotosA">
+      <picture class="hero-a__foto es-base"><source media="(max-width: 767px)" srcset="img/h-m1.webp"><img src="img/h-d2.webp" width="1200" height="815" alt="La pileta con la sombrilla de flecos y la posada cubierta de enredaderas" fetchpriority="high"></picture>
+      <picture class="hero-a__foto"><source media="(max-width: 767px)" srcset="img/h-m2.webp"><img src="img/h-d3.webp" width="1440" height="754" alt="La pileta y las reposeras frente a las habitaciones" loading="lazy"></picture>
+      <picture class="hero-a__foto"><source media="(max-width: 767px)" srcset="img/h-m3.webp"><img src="img/h-d1.webp" width="1088" height="784" alt="Las terrazas de la posada sobre el jardín" loading="lazy"></picture>
+    </div>
+    <div class="hero-a__haz" id="hazA" aria-hidden="true"></div>
+    <div class="hero-a__velo" aria-hidden="true"></div>
+    <div class="hero-a__txt">
+      <p class="kicker kicker--claro"><span class="guion" aria-hidden="true"></span>La primera posada del pueblo de José Ignacio</p>
+      <h1 class="marca hero-a__marca" id="marcaA"><span>Parad</span><svg class="marca__i" role="img" aria-label="i"><use href="#faro"/></svg><span>so</span></h1>
+      <div class="hero-a__pie">
+        <p class="hero-a__frase">20 habitaciones con terraza, la pileta en el medio y el mar a 150 m.</p>
+        <div class="hero-a__acciones">
+          <a class="btn btn--rojo" href="#plano">Elegí tus noches</a>
+          <a class="hero-a__bar" href="#pueblo"><span class="punto" aria-hidden="true"></span>Puesto Paradiso · hoy desde las 20:00 hs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAS HABITACIONES -->
+  <section class="cuartos" id="habitaciones" aria-labelledby="cuartos-t">
+    <div class="envase">
+      <header class="sec-cab rv">
+        <p class="kicker"><span class="guion" aria-hidden="true"></span>Las habitaciones</p>
+        <h2 id="cuartos-t">Blancas, frescas y con la terraza al jardín</h2>
+      </header>
+      <div class="cuartos__tabs rv" role="tablist" aria-label="Tipos de habitación">
+        <button type="button" role="tab" class="tab" id="tab-doble" aria-controls="cuarto" aria-selected="true" data-tipo="doble">Doble con terraza <span>18</span></button>
+        <button type="button" role="tab" class="tab" id="tab-suite" aria-controls="cuarto" aria-selected="false" data-tipo="suite">Suite familiar <span>2</span></button>
+      </div>
+      <div class="cuarto rv" id="cuarto" role="tabpanel" aria-labelledby="tab-doble">
+        <div class="cuarto__fotos" id="cuartoFotos">
+          <figure class="cf cf--1"><img src="img/r-doble-1.webp" width="1200" height="1500" alt="Habitación doble con lámpara de fibra y ropa de cama a rayas" loading="lazy"></figure>
+          <figure class="cf cf--2"><img src="img/r-doble-2.webp" width="800" height="1067" alt="Cama doble con almohadones a rayas y flores amarillas" loading="lazy"></figure>
+          <figure class="cf cf--3"><img src="img/r-doble-4.webp" width="800" height="1000" alt="Detalle de la habitación con frase escrita a mano en la pared" loading="lazy"></figure>
+          <figure class="cf cf--4"><img src="img/r-doble-3.webp" width="800" height="1422" alt="Habitación doble blanca con aplique de pared" loading="lazy"></figure>
+        </div>
+        <div class="cuarto__info">
+          <p class="cuarto__cant" id="cuartoCant">18 habitaciones</p>
+          <h3 class="cuarto__t" id="cuartoT">Doble con terraza</h3>
+          <p class="cuarto__d" id="cuartoD">Paredes blancas, techos de madera y una terraza propia que da al jardín y a la pileta. Para despertarse con los pájaros y bajar al mar caminando.</p>
+          <ul class="chips" id="cuartoChips"><li>2 personas</li><li>Matrimonial o dos singles</li><li>Terraza al jardín</li><li>Aire acondicionado</li><li>Desayuno incluido</li></ul>
+          <a class="btn btn--rojo" href="#plano" id="cuartoCta">Ver noches libres</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WOW · la posada desde arriba -->
+  <section class="plano" id="plano" aria-labelledby="plano-t">
+    <div class="envase">
+      <header class="sec-cab rv">
+        <p class="kicker"><span class="guion" aria-hidden="true"></span>La posada desde arriba</p>
+        <h2 id="plano-t">Elegí tus noches y mirá qué terraza te espera</h2>
+        <p class="sec-bajada">Las habitaciones con luz están libres esas noches. Tocá una y reservala directo, sin chats ni intermediarios.</p>
+      </header>
+
+      <div class="noches rv" id="noches">
+        <div class="noches__cab">
+          <p class="noches__resumen" id="resumen" aria-live="polite">&nbsp;</p>
+          <div class="noches__flechas">
+            <button type="button" class="flecha" data-dir="-1" aria-label="Días anteriores"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+            <button type="button" class="flecha" data-dir="1" aria-label="Días siguientes"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="noches__tira" id="tira" role="listbox" aria-label="Noches: tocá la llegada y después la salida"></div>
+      </div>
+
+      <div class="mapa rv" id="mapa">
+        <div class="mapa__suelo" aria-hidden="true">
+          <div class="mapa__jardin">
+            <span class="arbol" style="--x:8%;--y:16%;--s:1"></span><span class="arbol" style="--x:90%;--y:20%;--s:.8"></span>
+            <span class="arbol" style="--x:10%;--y:84%;--s:.9"></span><span class="arbol" style="--x:91%;--y:82%;--s:1.1"></span>
+            <span class="arbol" style="--x:50%;--y:8%;--s:.7"></span><span class="arbol" style="--x:50%;--y:93%;--s:.7"></span>
+          </div>
+          <div class="mapa__pileta"><span class="sombrilla" style="--x:6%;--y:14%"></span><span class="sombrilla" style="--x:94%;--y:86%"></span></div>
+          <div class="mapa__faro"><svg><use href="#faro"/></svg><span class="mapa__luz"></span></div>
+          <span class="mapa__norte">N</span>
+        </div>
+        <div class="mapa__habs" id="habs"></div>
+        <p class="mapa__invita" id="invita">Tocá una habitación con luz</p>
+        <div class="ficha" id="ficha" role="dialog" aria-modal="false" aria-labelledby="ficha-t" hidden>
+          <button type="button" class="ficha__x" id="fichaX" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <div class="ficha__foto"><img id="fichaImg" alt="" width="640" height="480"></div>
+          <div class="ficha__cuerpo">
+            <p class="ficha__num" id="fichaNum"></p>
+            <h3 class="ficha__t" id="ficha-t"></h3>
+            <p class="ficha__d" id="fichaD"></p>
+            <p class="ficha__precio"><span id="fichaNoches"></span><strong id="fichaTotal"></strong></p>
+            <button type="button" class="btn btn--rojo ficha__cta" id="fichaCta">Reservar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="leyenda rv">
+        <span><i class="ley ley--libre"></i>Libre esas noches</span>
+        <span><i class="ley ley--ocu"></i>Ocupada</span>
+        <span class="leyenda__nota">Plano ilustrativo · se carga con la distribución real</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEL JARDÍN AL FARO -->
+  <section class="pueblo" id="pueblo" aria-labelledby="pueblo-t">
+    <div class="envase">
+      <header class="sec-cab rv">
+        <p class="kicker"><span class="guion" aria-hidden="true"></span>Del jardín al faro</p>
+        <h2 id="pueblo-t">Adentro, la pileta. Afuera, el pueblo de José Ignacio</h2>
+      </header>
+    </div>
+    <div class="pueblo__fila rv" id="pueblo-fila">
+      <figure class="pf pf--pileta"><img src="img/g-pileta.webp" width="1400" height="956" alt="La pileta rodeada de reposeras y jardín" loading="lazy"><figcaption>La pileta, en el medio del jardín</figcaption></figure>
+      <figure class="pf pf--faro"><img src="img/g-faro.webp" width="800" height="1066" alt="El faro de José Ignacio contra el cielo" loading="lazy"><figcaption>El faro, a unas cuadras</figcaption></figure>
+      <figure class="pf pf--desayuno"><img src="img/g-desayuno.webp" width="900" height="1125" alt="Desayuno servido en una mesa junto a la pileta" loading="lazy"><figcaption>El desayuno, al lado del agua</figcaption></figure>
+      <figure class="pf pf--playa"><img src="img/g-playa.webp" width="1200" height="810" alt="La playa con médanos y el mar calmo" loading="lazy"><figcaption>La playa Mansa, a 150 m</figcaption></figure>
+      <figure class="pf pf--barco"><img src="img/g-barco.webp" width="900" height="1200" alt="Barco de pescadores rojo en la orilla" loading="lazy"><figcaption>Los barcos de los pescadores</figcaption></figure>
+      <figure class="pf pf--bar"><img src="img/bar.webp" width="900" height="611" alt="La barra del Puesto Paradiso" loading="lazy"><figcaption>El Puesto Paradiso · todos los días desde las 20:00 hs</figcaption></figure>
+      <figure class="pf pf--galeria"><img src="img/g-galeria.webp" width="900" height="1125" alt="Galería techada con reposeras de madera" loading="lazy"><figcaption>La galería para la siesta</figcaption></figure>
+    </div>
+    <div class="envase pueblo__pie rv">
+      <a class="btn btn--rojo" href="#plano">Elegí tus noches</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envase pie__in">
+    <p class="marca pie__marca"><span>Parad</span><svg class="marca__i"><use href="#faro"/></svg><span>so</span></p>
+    <p>Los Picaflores esq. Los Biguá · José Ignacio, Maldonado, Uruguay</p>
+    <p><a href="https://wa.me/59891754778" target="_blank" rel="noopener">WhatsApp +598 91 754 778</a> · <a href="https://instagram.com/posadaparadisojoseignacio" target="_blank" rel="noopener">@posadaparadisojoseignacio</a></p>
+    <p class="pie__credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+  </div>
+</footer>
+
+<script type="module" src="js/paradiso.js?v=3"></script>
+</body>
+</html>

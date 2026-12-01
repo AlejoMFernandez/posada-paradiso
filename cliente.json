@@ -1,0 +1,268 @@
+{
+ "$schema": "../kit/docs/cliente.schema.json",
+ "id": "posada-paradiso",
+ "nombre": "Posada Paradiso",
+ "pais": "UY",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "59891754778",
+ "instagram": "posadaparadisojoseignacio",
+ "prefijoPedido": "PP",
+ "marca": {
+  "logo": "img/logo.png",
+  "logoPanel": "img/logo-claro.png",
+  "favicon": "img/faro.svg",
+  "colores": {
+   "fondo": "#F3EBDD",
+   "superficie": "#FFFFFF",
+   "texto": "#1D232B",
+   "primario": "#C8102E",
+   "acento": "#3FB7C4",
+   "borde": "#E0D4BF"
+  },
+  "fuentes": {
+   "titulos": "'Outfit', sans-serif",
+   "texto": "'Instrument Sans', sans-serif",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "recta",
+   "sombra": "suave",
+   "borde": "1.5px",
+   "mayusculas": false
+  }
+ },
+ "modulos": {
+  "carta": false,
+  "carrito": false,
+  "reservas": false,
+  "estadias": true,
+  "admin": true
+ },
+ "horarios": {
+  "lun": [
+   [
+    "08:00",
+    "23:59"
+   ]
+  ],
+  "mar": [
+   [
+    "08:00",
+    "23:59"
+   ]
+  ],
+  "mie": [
+   [
+    "08:00",
+    "23:59"
+   ]
+  ],
+  "jue": [
+   [
+    "08:00",
+    "23:59"
+   ]
+  ],
+  "vie": [
+   [
+    "08:00",
+    "23:59"
+   ]
+  ],
+  "sab": [
+   [
+    "08:00",
+    "23:59"
+   ]
+  ],
+  "dom": [
+   [
+    "08:00",
+    "23:59"
+   ]
+  ]
+ },
+ "estadias": {
+  "habitaciones": [
+   {
+    "id": "h1",
+    "nombre": "Habitación 1",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-017.webp"
+   },
+   {
+    "id": "h2",
+    "nombre": "Habitación 2",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-024.webp"
+   },
+   {
+    "id": "h3",
+    "nombre": "Habitación 3",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-031.webp"
+   },
+   {
+    "id": "h4",
+    "nombre": "Habitación 4",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-044.webp"
+   },
+   {
+    "id": "h5",
+    "nombre": "Habitación 5",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-050.webp"
+   },
+   {
+    "id": "h6",
+    "nombre": "Habitación 6",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-053.webp"
+   },
+   {
+    "id": "h7",
+    "nombre": "Habitación 7",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-057.webp"
+   },
+   {
+    "id": "h8",
+    "nombre": "Habitación 8",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-058.webp"
+   },
+   {
+    "id": "h9",
+    "nombre": "Habitación 9",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-062.webp"
+   },
+   {
+    "id": "h10",
+    "nombre": "Habitación 10",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-063.webp"
+   },
+   {
+    "id": "h11",
+    "nombre": "Habitación 11",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-071.webp"
+   },
+   {
+    "id": "h12",
+    "nombre": "Habitación 12",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-009.webp"
+   },
+   {
+    "id": "h13",
+    "nombre": "Habitación 13",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-038.webp"
+   },
+   {
+    "id": "h14",
+    "nombre": "Habitación 14",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-017.webp"
+   },
+   {
+    "id": "h15",
+    "nombre": "Habitación 15",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-024.webp"
+   },
+   {
+    "id": "h16",
+    "nombre": "Habitación 16",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-031.webp"
+   },
+   {
+    "id": "h17",
+    "nombre": "Habitación 17",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-050.webp"
+   },
+   {
+    "id": "h18",
+    "nombre": "Habitación 18",
+    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "capacidad": 2,
+    "foto": "img/hab-053.webp"
+   },
+   {
+    "id": "sA",
+    "nombre": "Suite familiar A",
+    "descripcion": "Para 4 o 5 personas, con cocina y terraza propia",
+    "capacidad": 5,
+    "foto": "img/hab-045.webp"
+   },
+   {
+    "id": "sB",
+    "nombre": "Suite familiar B",
+    "descripcion": "Para 4 o 5 personas, con cocina y terraza propia",
+    "capacidad": 5,
+    "foto": "img/hab-044.webp"
+   }
+  ],
+  "tarifas": {
+   "base": {
+    "h1": 470,
+    "h2": 470,
+    "h3": 470,
+    "h4": 470,
+    "h5": 470,
+    "h6": 470,
+    "h7": 470,
+    "h8": 470,
+    "h9": 470,
+    "h10": 470,
+    "h11": 470,
+    "h12": 470,
+    "h13": 470,
+    "h14": 470,
+    "h15": 470,
+    "h16": 470,
+    "h17": 470,
+    "h18": 470,
+    "sA": null,
+    "sB": null
+   },
+   "temporadas": []
+  },
+  "sena": 30,
+  "minNoches": 2,
+  "maxNoches": 30,
+  "diasAdelante": 200,
+  "checkin": [
+   "14:00",
+   "20:00"
+  ],
+  "checkout": "11:00"
+ },
+ "pagos": {},
+ "textos": {
+  "estTitulo": "¿Cuándo venís a Paradiso?"
+ }
+}
