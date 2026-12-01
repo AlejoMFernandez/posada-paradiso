@@ -222,6 +222,7 @@ function abrirFicha(id) {
   $('#fichaCta').textContent = id.startsWith('s') ? 'Consultar la suite' : `Reservar la ${id.slice(1)}`;
   ficha.hidden = false; ficha.style.animation = 'none'; void ficha.offsetWidth; ficha.style.animation = '';
   $('#invita').classList.add('fuera');
+  requestAnimationFrame(() => { const r = ficha.getBoundingClientRect(); if (r.bottom > innerHeight - 12 || r.top < 70) ficha.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
 }
 function cerrarFicha() { ficha.hidden = true; st.hab = null; pintar(); }
 habsBox.addEventListener('click', (e) => {

@@ -267,7 +267,7 @@ html.con-intro .intro::after{content:'';position:absolute;inset:0;animation:segu
   .pf--desayuno{grid-column:1/5;grid-row:10/18}
   .pf--playa{grid-column:5/13;grid-row:10/18}
   .pf--barco{grid-column:1/5;grid-row:18/26}
-  .pf--bar{grid-column:5/10;grid-row:18/25}
+  .pf--bar{grid-column:5/10;grid-row:18/26}
   .pf--galeria{grid-column:10/13;grid-row:18/26}
 }
 @media (hover:hover) and (min-width:1100px){.pf img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.pf:hover img{transform:translateY(-4px)}}
