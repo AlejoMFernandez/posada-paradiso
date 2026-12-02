@@ -109,7 +109,7 @@
   ],
   "tarifas": {
    "base": {
-    "doble": 470,
+    "doble": null,
     "junior": null,
     "familiar": null
    },
@@ -117,7 +117,7 @@
    "sena": 0
   },
   "sena": 0,
-  "minNoches": 2,
+  "minNoches": 1,
   "maxNoches": 30,
   "diasAdelante": 200,
   "checkin": [

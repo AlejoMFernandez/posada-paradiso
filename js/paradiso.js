@@ -67,7 +67,7 @@ new MutationObserver(ms => ms.forEach(m => m.target.classList.contains('visto') 
 let kit = null;
 
 /* ——— las fotos ——— */
-const F = {"doble":[["doble-1",1400,933],["doble-2",1400,934],["doble-3",1400,939],["doble-4",1400,847],["doble-5",1400,933],["doble-6",1400,985],["doble-7",1400,829],["doble-8",1149,1400]],"junior":[["junior-1",1280,677],["junior-2",1280,734],["junior-3",1280,920],["junior-4",1199,900],["junior-5",927,900],["junior-6",1280,778]],"familiar":[["familiar-1",1280,803],["familiar-2",1200,800],["familiar-3",1280,720],["familiar-4",1126,900],["familiar-5",1280,780],["familiar-6",547,900],["familiar-7",508,900],["familiar-8",506,900],["familiar-9",506,900],["familiar-10",506,900]],"pileta":[["pileta-1",1400,935],["pileta-2",1400,907],["pileta-3",1400,935],["pileta-4",1400,935],["pileta-5",1280,720],["pileta-6",1280,854],["pileta-7",1200,800],["pileta-8",1200,815],["pileta-9",1200,781],["pileta-10",708,900],["pileta-11",600,900]],"jardin":[["jardin-1",1400,933],["jardin-2",1280,854],["jardin-3",1200,900],["jardin-4",1200,800],["jardin-5",960,1280],["jardin-6",960,1280],["jardin-7",787,1400],["jardin-8",787,1400]],"desayuno":[["desayuno-1",950,1400],["desayuno-2",999,1200],["desayuno-3",966,1200],["desayuno-4",960,1280],["desayuno-5",960,1280],["desayuno-6",720,1280],["desayuno-7",675,900],["desayuno-8",506,900],["desayuno-9",496,900]],"puesto":[["puesto-1",1400,950],["puesto-2",1280,960],["puesto-3",1280,797],["puesto-4",1060,706],["puesto-5",1120,1400],["puesto-6",768,1024],["puesto-7",1200,900],["puesto-8",1280,852],["puesto-9",1280,798],["puesto-10",933,1400],["puesto-11",1024,768],["puesto-12",1280,854],["puesto-13",720,1280],["puesto-14",720,1280],["puesto-15",601,900],["puesto-16",1280,763]],"mansa":[["mansa-1",1400,933],["mansa-2",1200,800],["mansa-3",1280,852],["mansa-4",1200,800],["mansa-5",1400,787]],"faro":[["faro-1",1400,1064],["faro-2",1400,933],["faro-3",1200,900],["faro-4",1400,886],["faro-5",1400,788],["faro-6",899,900]],"brava":[["brava-1",1400,953],["brava-2",1400,1051],["brava-3",1400,1050],["brava-4",1400,928]],"laguna":[["laguna-1",1400,931],["laguna-2",1280,852],["laguna-3",1400,918]]};
+const F = {"doble":[["doble-1",1400,933],["doble-2",1400,934],["doble-3",1400,939],["doble-4",1400,847],["doble-5",1400,933],["doble-6",1400,985],["doble-7",1400,829],["doble-8",1149,1400]],"junior":[["junior-1",1280,677],["junior-2",1280,734],["junior-3",1280,920],["junior-4",1199,900],["junior-5",927,900],["junior-6",1280,778]],"familiar":[["familiar-1",1280,803],["familiar-2",1200,800],["familiar-3",1280,720],["familiar-4",1126,900],["familiar-5",1280,780]],"pileta":[["pileta-1",1400,935],["pileta-2",1400,907],["pileta-3",1400,935],["pileta-4",1400,935],["pileta-5",1280,720],["pileta-6",1280,854],["pileta-7",1200,800],["pileta-8",1200,815],["pileta-9",1200,781],["pileta-10",708,900],["pileta-11",600,900]],"jardin":[["jardin-1",1400,933],["jardin-2",1280,854],["jardin-3",1200,900],["jardin-4",1200,800],["jardin-5",960,1280],["jardin-6",960,1280],["jardin-7",787,1400],["jardin-8",787,1400]],"desayuno":[["desayuno-1",950,1400],["desayuno-2",999,1200],["desayuno-3",966,1200],["desayuno-4",960,1280],["desayuno-5",960,1280],["desayuno-6",720,1280],["desayuno-7",675,900],["desayuno-8",506,900],["desayuno-9",496,900]],"puesto":[["puesto-1",1400,950],["puesto-2",1280,960],["puesto-3",1280,797],["puesto-4",1060,706],["puesto-5",1120,1400],["puesto-6",768,1024],["puesto-7",1200,900],["puesto-8",1280,852],["puesto-9",1280,798],["puesto-10",933,1400],["puesto-11",1024,768],["puesto-12",1280,854],["puesto-13",720,1280],["puesto-14",720,1280],["puesto-15",601,900],["puesto-16",1280,763]],"mansa":[["mansa-1",1400,933],["mansa-2",1200,800],["mansa-3",1280,852],["mansa-4",1200,800],["mansa-5",1400,787]],"faro":[["faro-1",1400,1064],["faro-2",1400,933],["faro-3",1200,900],["faro-4",1400,886],["faro-5",1400,788],["faro-6",899,900]],"brava":[["brava-1",1400,953],["brava-2",1400,1051],["brava-3",1400,1050],["brava-4",1400,928]],"laguna":[["laguna-1",1400,931],["laguna-2",1280,852],["laguna-3",1400,918]]};
 const CARPETA = { doble: 'u', junior: 'u', familiar: 'u' };
 const src = (g, i, chica) => `img/${CARPETA[g] || 'c'}/${F[g][i][0]}${chica ? '-s' : ''}.webp`;
 const ALT = {
@@ -183,7 +183,7 @@ $('#unis').addEventListener('click', (e) => {
 $$('.cuantos button').forEach(b => b.addEventListener('click', () => {
   $$('.cuantos button').forEach(x => x.setAttribute('aria-pressed', x === b));
   const n = +b.dataset.n;
-  $$('.uni').forEach((el, k) => { const u = UNIS[k]; const no = u.cap < n; el.classList.toggle('no-entra', no); $('[data-sobre]', el).textContent = no ? `Para hasta ${u.cap}` : u.sobre; });
+  $$('.uni').forEach((el, k) => { const u = UNIS[k]; const no = u.cap < n; el.classList.toggle('no-entra', no); el.style.order = no ? 1 : 0; $('[data-sobre]', el).textContent = no ? `Para hasta ${u.cap}` : u.sobre; });
 }));
 
 /* ——— WOW: el poste ——— */
@@ -194,10 +194,10 @@ const PLANES = [
   { id: 'faro', g: 'faro', t: 'El faro', s: 'a pie', c: '#8A3A33', dist: 'En la punta del pueblo · a pie', h: 'El faro', txt: 'El faro de José Ignacio, sobre las piedras. Al atardecer el cielo se prende entero.' },
   { id: 'brava', g: 'brava', t: 'Playa Brava', s: 'a pie', c: '#3F6B3A', dist: 'Del otro lado de la punta · a pie', h: 'La playa Brava', txt: 'Olas, médanos y kilómetros de arena para caminar del lado del océano.' },
   { id: 'laguna', g: 'laguna', t: 'La laguna', s: 'en bici', c: '#8A5A12', dist: 'En bici · la posada alquila', h: 'La laguna José Ignacio', txt: 'Agua quieta, kitesurf y atardeceres. Se llega en bici por los caminos del pueblo.' },
-  { id: 'puesto', g: 'puesto', t: 'Puesto Paradiso', s: '20:00 hs', c: '#0E1B2C', dist: 'En la posada · desde las 20:00 hs', h: 'Puesto Paradiso', txt: 'El bar de la posada: platos de mar, vinos y cócteles bajo las luces del jardín, todos los días.' },
+  { id: 'puesto', g: 'puesto', t: 'Puesto Paradiso', s: '20:00 hs', c: '#0E1B2C', dist: 'En la posada · desde las 20:00 hs', h: 'Puesto Paradiso', txt: 'El bar de la posada: platitos para compartir, paellas y cócteles bajo las luces del jardín, todos los días.' },
 ];
 const palo = $('#palo'), postal = $('#postal'), poste = $('#poste');
-const angosto = matchMedia('(max-width: 1199px)');
+const angosto = matchMedia('(max-width: 999px)');
 palo.innerHTML = PLANES.map((p, k) => `<button type="button" class="tabla tabla--${k % 2 ? 'i' : 'd'}" role="tab" id="t-${p.id}" aria-selected="false" aria-controls="postal" style="--c1:${p.c};top:${20 + k * (angosto.matches ? 78 : 82)}px" data-plan="${p.id}">${p.t} <small>${p.s}</small></button>`).join('');
 const ubicarTablas = () => $$('.tabla', palo).forEach((b, k) => b.style.top = `${20 + k * (angosto.matches ? 78 : 82)}px`);
 angosto.addEventListener('change', ubicarTablas);
@@ -256,11 +256,11 @@ $('#casaTodas').addEventListener('click', () => abrirVisor(gCasa, 0, { titulo: t
 /* ——— la píldora del panel no tapa el hero, el poste ni el pie ——— */
 { const vis = new Map();
   const obs = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); html.classList.toggle('pill-fuera', [...vis.values()].some(Boolean)); }, { threshold: 0.05 });
-  [$(`.hero-${HERO}`), poste, $('.pie'), $('.llegar__acc'), ...$$('.uni__acc'), $('#mosaico')].forEach(el => el && obs.observe(el)); }
+  [$(`.hero-${HERO}`), $('#palo'), $('.pie')].forEach(el => el && obs.observe(el)); }
 
 /* ——— reserva: el popup de estadías del kit, sale por WhatsApp ——— */
 kit = await initKit({ config: 'cliente.json', imagenes: { lqip: 'img/lqip.json' } }).catch(e => { console.error(e); return null; });
 function verFechas(id) {
-  if (kit?.estadias) kit.estadias.abrir({ habitacion: id });
+  if (kit?.estadias) { kit.estadias.abrir({ habitacion: id }); if (id !== 'doble') setTimeout(() => document.querySelector('.kit-est__hab.is-on')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 450); }
   else open(`https://wa.me/59891754778?text=${encodeURIComponent('Hola, quiero consultar fechas en Paradiso')}`, '_blank', 'noopener');
 }
