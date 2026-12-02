@@ -227,7 +227,7 @@ html.pill-fuera .kit-demo-pill{opacity:0!important;pointer-events:none;transform
 .poste__invita{position:absolute;left:calc(50% - 250px);top:-6px;font:600 14px/1 var(--c);color:var(--rojo);display:none}
 @media (min-width:1200px) and (max-width:1299px){.poste{grid-template-columns:560px 440px;gap:50px}.postal{width:440px}}
 @media (min-width:1000px) and (max-width:1199px){
-  .poste{grid-template-columns:450px 390px;gap:50px;min-height:560px}
+  .poste{grid-template-columns:450px 390px;gap:clamp(50px,6vw,90px);min-height:560px}
   .palo{height:560px}
   .tabla{height:48px;font-size:16px;gap:8px}.tabla small{font-size:11px}
   .tabla--d{padding:0 36px 0 18px}.tabla--i{padding:0 18px 0 36px}
@@ -320,3 +320,5 @@ html.pill-fuera .kit-demo-pill{opacity:0!important;pointer-events:none;transform
 @media (max-width:699px){.visor .flecha{display:none}.visor__minis{justify-content:flex-start}.visor__minis button{width:54px;height:40px}.visor__pie p{font-size:14px}}
 html.visor-abierto{overflow:hidden}
 .mapa__faro .faro-raya{fill:var(--rojo)}.mapa__faro .faro-luz{fill:var(--luz)}
+
+@media (max-width:999px){html.postal-abierta,html.postal-abierta body{overflow:hidden}}

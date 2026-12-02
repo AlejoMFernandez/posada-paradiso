@@ -212,11 +212,11 @@ function verPlan(id, { animar = true, foco = false } = {}) {
   $('#postalVer').textContent = `Ver las ${F[p.g].length} fotos`;
   $('#postalN').textContent = `${PLANES.indexOf(p) + 1} de ${PLANES.length} planes`;
   postal.setAttribute('aria-labelledby', `t-${p.id}`);
-  postal.hidden = false; poste.classList.add('abierta');
+  postal.hidden = false; poste.classList.add('abierta'); html.classList.toggle('postal-abierta', angosto.matches);
   if (animar) { postal.classList.remove('entra'); void postal.offsetWidth; postal.classList.add('entra'); }
   if (foco) $('#postalX').focus({ preventScroll: true });
 }
-function cerrarPostal() { postal.hidden = true; poste.classList.remove('abierta'); const t = $(`#t-${planActual?.id}`); t?.setAttribute('aria-selected', 'false'); t?.focus({ preventScroll: true }); }
+function cerrarPostal() { postal.hidden = true; poste.classList.remove('abierta'); html.classList.remove('postal-abierta'); const t = $(`#t-${planActual?.id}`); t?.setAttribute('aria-selected', 'false'); t?.focus({ preventScroll: true }); }
 palo.addEventListener('click', (e) => { const b = e.target.closest('.tabla'); if (b) verPlan(b.dataset.plan, { foco: angosto.matches }); });
 $('#postalX').addEventListener('click', cerrarPostal);
 $('#postalVer').addEventListener('click', () => planActual && abrirVisor(planActual.g, 0, { titulo: planActual.h, info: planActual.dist }));
@@ -255,12 +255,16 @@ $('#casaTodas').addEventListener('click', () => abrirVisor(gCasa, 0, { titulo: t
 
 /* ——— la píldora del panel no tapa el hero, el poste ni el pie ——— */
 { const vis = new Map();
-  const obs = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); html.classList.toggle('pill-fuera', [...vis.values()].some(Boolean)); }, { threshold: 0.05 });
-  [$(`.hero-${HERO}`), $('#palo'), $('.pie')].forEach(el => el && obs.observe(el)); }
+  const pintar = () => html.classList.toggle('pill-fuera', [...vis.values()].some(Boolean));
+  const obs = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); pintar(); }, { threshold: 0.05 });
+  [$(`.hero-${HERO}`), $('#palo'), $('.pie')].forEach(el => el && obs.observe(el));
+  // las acciones solo la esconden cuando caen en la franja de abajo, donde vive la píldora
+  const abajo = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); pintar(); }, { rootMargin: '-72% 0px 0px 0px' });
+  [...$$('.uni__acc'), $('#mosaico'), $('#casaTodas'), $('.llegar__acc')].forEach(el => el && abajo.observe(el)); }
 
 /* ——— reserva: el popup de estadías del kit, sale por WhatsApp ——— */
 kit = await initKit({ config: 'cliente.json', imagenes: { lqip: 'img/lqip.json' } }).catch(e => { console.error(e); return null; });
 function verFechas(id) {
-  if (kit?.estadias) { kit.estadias.abrir({ habitacion: id }); if (id !== 'doble') setTimeout(() => document.querySelector('.kit-est__hab.is-on')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 450); }
+  if (kit?.estadias) kit.estadias.abrir({ habitacion: id });
   else open(`https://wa.me/59891754778?text=${encodeURIComponent('Hola, quiero consultar fechas en Paradiso')}`, '_blank', 'noopener');
 }
