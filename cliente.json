@@ -86,172 +86,37 @@
  "estadias": {
   "habitaciones": [
    {
-    "id": "h1",
-    "nombre": "Habitación 1",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "id": "doble",
+    "nombre": "Doble con terraza",
+    "descripcion": "Terraza al jardín, aire acondicionado y baño privado · matrimonial o 2 camas",
     "capacidad": 2,
-    "foto": "img/hab-017.webp"
+    "foto": "img/u/doble-1-s.webp"
    },
    {
-    "id": "h2",
-    "nombre": "Habitación 2",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
+    "id": "junior",
+    "nombre": "Suite Junior",
+    "descripcion": "Vista al mar, kitchenette y deck con reposeras · cama extragrande",
     "capacidad": 2,
-    "foto": "img/hab-009.webp"
+    "foto": "img/u/junior-1-s.webp"
    },
    {
-    "id": "h3",
-    "nombre": "Habitación 3",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-031.webp"
-   },
-   {
-    "id": "h4",
-    "nombre": "Habitación 4",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-044.webp"
-   },
-   {
-    "id": "h5",
-    "nombre": "Habitación 5",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-050.webp"
-   },
-   {
-    "id": "h6",
-    "nombre": "Habitación 6",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-053.webp"
-   },
-   {
-    "id": "h7",
-    "nombre": "Habitación 7",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-057.webp"
-   },
-   {
-    "id": "h8",
-    "nombre": "Habitación 8",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-058.webp"
-   },
-   {
-    "id": "h9",
-    "nombre": "Habitación 9",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-062.webp"
-   },
-   {
-    "id": "h10",
-    "nombre": "Habitación 10",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-063.webp"
-   },
-   {
-    "id": "h11",
-    "nombre": "Habitación 11",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-071.webp"
-   },
-   {
-    "id": "h12",
-    "nombre": "Habitación 12",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-009.webp"
-   },
-   {
-    "id": "h13",
-    "nombre": "Habitación 13",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-038.webp"
-   },
-   {
-    "id": "h14",
-    "nombre": "Habitación 14",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-017.webp"
-   },
-   {
-    "id": "h15",
-    "nombre": "Habitación 15",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-071.webp"
-   },
-   {
-    "id": "h16",
-    "nombre": "Habitación 16",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-031.webp"
-   },
-   {
-    "id": "h17",
-    "nombre": "Habitación 17",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-050.webp"
-   },
-   {
-    "id": "h18",
-    "nombre": "Habitación 18",
-    "descripcion": "Doble con terraza al jardín y aire acondicionado · matrimonial o dos singles",
-    "capacidad": 2,
-    "foto": "img/hab-053.webp"
-   },
-   {
-    "id": "sA",
-    "nombre": "Suite familiar A",
+    "id": "familiar",
+    "nombre": "Suite familiar",
     "descripcion": "Para 4 o 5 personas, con cocina y terraza propia",
     "capacidad": 5,
-    "foto": "img/hab-045.webp"
-   },
-   {
-    "id": "sB",
-    "nombre": "Suite familiar B",
-    "descripcion": "Para 4 o 5 personas, con cocina y terraza propia",
-    "capacidad": 5,
-    "foto": "img/hab-044.webp"
+    "foto": "img/u/familiar-1-s.webp"
    }
   ],
   "tarifas": {
    "base": {
-    "h1": 470,
-    "h2": 470,
-    "h3": 470,
-    "h4": 470,
-    "h5": 470,
-    "h6": 470,
-    "h7": 470,
-    "h8": 470,
-    "h9": 470,
-    "h10": 470,
-    "h11": 470,
-    "h12": 470,
-    "h13": 470,
-    "h14": 470,
-    "h15": 470,
-    "h16": 470,
-    "h17": 470,
-    "h18": 470,
-    "sA": null,
-    "sB": null
+    "doble": 470,
+    "junior": null,
+    "familiar": null
    },
-   "temporadas": []
+   "temporadas": [],
+   "sena": 0
   },
-  "sena": 30,
+  "sena": 0,
   "minNoches": 2,
   "maxNoches": 30,
   "diasAdelante": 200,
@@ -259,7 +124,7 @@
    "14:00",
    "20:00"
   ],
-  "checkout": "11:00"
+  "checkout": "12:00"
  },
  "pagos": {},
  "textos": {

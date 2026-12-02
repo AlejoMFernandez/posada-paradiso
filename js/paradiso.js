@@ -6,13 +6,6 @@ const html = document.documentElement;
 html.classList.add('js');
 const HERO = html.dataset.hero;
 const celu = matchMedia('(max-width: 767px)');
-const usd = (n) => 'U$S ' + Math.round(n).toLocaleString('es-UY');
-
-/* ——— punto del faro: centro de la linterna de la i ——— */
-function centroFaro(svg, caja) {
-  const r = svg.getBoundingClientRect(), c = caja.getBoundingClientRect();
-  return { x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height * 0.16 };
-}
 
 /* ——— el nombre del hero A ocupa el ancho justo ——— */
 function ajustarMarca() {
@@ -62,182 +55,212 @@ if (HERO === 'a') {
   }, 6500);
 }
 
-/* ——— la píldora del panel no tapa el hero ni el plano ——— */
-{ const vis = new Map();
-  const obs = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); html.classList.toggle('pill-fuera', [...vis.entries()].some(([el, v]) => v)); }, { threshold: 0.05 });
-  obs.observe($(`.hero-${HERO}`)); obs.observe($('#mapa')); obs.observe($('#noches')); obs.observe($('.pie')); }
-
 /* ——— barra: aparece al pasar el hero ——— */
 const barra = $('#barra');
 new IntersectionObserver(([e]) => barra.classList.toggle('ver', !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0.02 }).observe($(`.hero-${HERO}`));
 
 /* ——— firma: el agua baja y destapa cada bloque ——— */
-const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.18 });
+const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
 $$('.rv').forEach(el => { io.observe(el); el.addEventListener('transitionend', () => el.classList.contains('visto') && el.classList.add('fin')); });
 new MutationObserver(ms => ms.forEach(m => m.target.classList.contains('visto') && setTimeout(() => m.target.classList.add('fin'), 1300))).observe(document.body, { subtree: true, attributeFilter: ['class'] });
 
-/* ——— LAS HABITACIONES: dos tipos, mismo tamaño ——— */
-const TIPOS = {
-  doble: { cant: '18 habitaciones', t: 'Doble con terraza', cta: 'Ver noches libres',
-    d: 'Paredes blancas, techos de madera y una terraza propia que da al jardín y a la pileta. Para despertarse con los pájaros y bajar al mar caminando.',
-    chips: ['2 personas', 'Matrimonial o dos singles', 'Terraza al jardín', 'Aire acondicionado', 'Desayuno incluido'],
-    fotos: [['r-doble-1', 'Habitación doble con lámpara de fibra y ropa de cama a rayas'], ['r-doble-2', 'Cama doble con almohadones a rayas y flores amarillas'], ['r-doble-4', 'Detalle de la habitación con frase escrita a mano en la pared'], ['r-doble-3', 'Habitación doble blanca con aplique de pared']] },
-  suite: { cant: '2 suites', t: 'Suite familiar', cta: 'Ver noches libres',
-    d: 'Más espacio para venir en familia o con amigos: dormitorio, living con sillones, una cocina chica para el día a día y la terraza propia.',
-    chips: ['Hasta 5 personas', 'Cocina equipada', 'Living', 'Terraza propia', 'Desayuno incluido'],
-    fotos: [['r-suite-1', 'Suite con cocina blanca y ventanal'], ['r-suite-2', 'Living de la suite con sillón blanco y alfombra roja'], ['r-suite-3', 'Dormitorio de la suite con ventana al jardín'], ['r-suite-4', 'Cama de la suite con lámpara de fibra']] },
-};
-$$('.tab').forEach(b => b.addEventListener('click', () => {
-  const k = b.dataset.tipo, d = TIPOS[k];
-  $$('.tab').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
-  $('#cuarto').setAttribute('aria-labelledby', b.id);
-  $('#cuartoCant').textContent = d.cant; $('#cuartoT').textContent = d.t; $('#cuartoD').textContent = d.d;
-  $('#cuartoChips').innerHTML = d.chips.map(c => `<li>${c}</li>`).join('');
-  $$('#cuartoFotos img').forEach((im, n) => {
-    const [f, alt] = d.fotos[n]; const nueva = new Image(); nueva.src = `img/${f}.webp`;
-    im.parentElement.classList.add('cambia');
-    nueva.decode().catch(() => {}).then(() => { im.src = nueva.src; im.alt = alt; requestAnimationFrame(() => im.parentElement.classList.remove('cambia')); });
-  });
-  $('#cuarto').classList.remove('entra'); void $('#cuarto').offsetWidth; $('#cuarto').classList.add('entra');
-}));
-// precarga de la suite cuando la sección se acerca
-new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); TIPOS.suite.fotos.forEach(([f]) => { const i = new Image(); i.src = `img/${f}.webp`; }); }, { rootMargin: '400px' }).observe($('#habitaciones'));
+let kit = null;
 
-/* ——— filas deslizables: arrastre con el mouse desde cualquier punto ——— */
-function arrastrable(fila) {
+/* ——— las fotos ——— */
+const F = {"doble":[["doble-1",1400,933],["doble-2",1400,934],["doble-3",1400,939],["doble-4",1400,847],["doble-5",1400,933],["doble-6",1400,985],["doble-7",1400,829],["doble-8",1149,1400]],"junior":[["junior-1",1280,677],["junior-2",1280,734],["junior-3",1280,920],["junior-4",1199,900],["junior-5",927,900],["junior-6",1280,778]],"familiar":[["familiar-1",1280,803],["familiar-2",1200,800],["familiar-3",1280,720],["familiar-4",1126,900],["familiar-5",1280,780],["familiar-6",547,900],["familiar-7",508,900],["familiar-8",506,900],["familiar-9",506,900],["familiar-10",506,900]],"pileta":[["pileta-1",1400,935],["pileta-2",1400,907],["pileta-3",1400,935],["pileta-4",1400,935],["pileta-5",1280,720],["pileta-6",1280,854],["pileta-7",1200,800],["pileta-8",1200,815],["pileta-9",1200,781],["pileta-10",708,900],["pileta-11",600,900]],"jardin":[["jardin-1",1400,933],["jardin-2",1280,854],["jardin-3",1200,900],["jardin-4",1200,800],["jardin-5",960,1280],["jardin-6",960,1280],["jardin-7",787,1400],["jardin-8",787,1400]],"desayuno":[["desayuno-1",950,1400],["desayuno-2",999,1200],["desayuno-3",966,1200],["desayuno-4",960,1280],["desayuno-5",960,1280],["desayuno-6",720,1280],["desayuno-7",675,900],["desayuno-8",506,900],["desayuno-9",496,900]],"puesto":[["puesto-1",1400,950],["puesto-2",1280,960],["puesto-3",1280,797],["puesto-4",1060,706],["puesto-5",1120,1400],["puesto-6",768,1024],["puesto-7",1200,900],["puesto-8",1280,852],["puesto-9",1280,798],["puesto-10",933,1400],["puesto-11",1024,768],["puesto-12",1280,854],["puesto-13",720,1280],["puesto-14",720,1280],["puesto-15",601,900],["puesto-16",1280,763]],"mansa":[["mansa-1",1400,933],["mansa-2",1200,800],["mansa-3",1280,852],["mansa-4",1200,800],["mansa-5",1400,787]],"faro":[["faro-1",1400,1064],["faro-2",1400,933],["faro-3",1200,900],["faro-4",1400,886],["faro-5",1400,788],["faro-6",899,900]],"brava":[["brava-1",1400,953],["brava-2",1400,1051],["brava-3",1400,1050],["brava-4",1400,928]],"laguna":[["laguna-1",1400,931],["laguna-2",1280,852],["laguna-3",1400,918]]};
+const CARPETA = { doble: 'u', junior: 'u', familiar: 'u' };
+const src = (g, i, chica) => `img/${CARPETA[g] || 'c'}/${F[g][i][0]}${chica ? '-s' : ''}.webp`;
+const ALT = {
+  doble: 'Habitación doble con terraza', junior: 'Suite Junior con vista al mar', familiar: 'Suite familiar con terraza',
+  pileta: 'La pileta de la posada', jardin: 'El jardín y las galerías', desayuno: 'El desayuno en el jardín', puesto: 'El Puesto Paradiso',
+  mansa: 'La playa Mansa', faro: 'El faro de José Ignacio', brava: 'La playa Brava', laguna: 'La laguna José Ignacio',
+};
+const alt = (g, i) => `${ALT[g]}, foto ${i + 1} de ${F[g].length}`;
+const ICO = {
+  izq: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  der: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  pers: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.6" r="3"/><path d="M2 15c0-3.4 2.7-5.2 6-5.2s6 1.8 6 5.2z"/></svg>',
+  cama: '<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M1 2.5h2v5h5V5h7a2 2 0 0 1 2 2v7h-2v-2H3v2H1z"/></svg>',
+};
+
+/* arrastre con el mouse (el dedo ya desliza solo) */
+function arrastrable(fila, alSoltar) {
   let x0 = 0, s0 = 0, abajo = false, movio = false;
-  fila.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || fila.scrollWidth <= fila.clientWidth) return; abajo = true; movio = false; x0 = e.clientX; s0 = fila.scrollLeft; });
-  addEventListener('pointermove', (e) => { if (!abajo) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) { movio = true; fila.classList.add('arrastra'); } fila.scrollLeft = s0 - dx; });
-  addEventListener('pointerup', () => { if (!abajo) return; abajo = false; fila.classList.remove('arrastra'); });
-  fila.addEventListener('click', (e) => { if (movio) { e.preventDefault(); e.stopPropagation(); movio = false; } }, true);
+  fila.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; abajo = true; movio = false; x0 = e.clientX; s0 = fila.scrollLeft; });
+  addEventListener('pointermove', (e) => { if (!abajo) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { movio = true; fila.classList.add('arrastra'); } if (movio) fila.scrollLeft = s0 - dx; });
+  addEventListener('pointerup', (e) => {
+    if (!abajo) return; abajo = false;
+    if (!movio) return;
+    const w = fila.clientWidth, dx = e.clientX - x0;
+    let i = Math.round(s0 / w); if (Math.abs(dx) > w * 0.12) i += dx < 0 ? 1 : -1;
+    fila.classList.remove('arrastra'); alSoltar(i);
+  });
+  fila.addEventListener('click', (e) => { if (movio) { e.preventDefault(); e.stopImmediatePropagation(); movio = false; } }, true);
   fila.addEventListener('dragstart', e => e.preventDefault());
 }
-['#pueblo-fila', '#cuartoFotos'].forEach(s => arrastrable($(s)));
 
-/* ——— WOW: la posada desde arriba ——— */
-const kit = await initKit({ config: 'cliente.json', imagenes: { lqip: 'img/lqip.json' } }).catch(e => { console.error(e); return null; });
-const E = kit?.estadias;
-if (E) await E.listo;
+/* carrusel de tamaño fijo: dedo, mouse, flechas; tocar abre el visor */
+function carrusel(caja, g, { onAbrir, primeraEager = false } = {}) {
+  const n = F[g].length;
+  caja.innerHTML = `<div class="car__tira" tabindex="0" aria-label="${ALT[g]}: ${n} fotos">${F[g].map((f, i) =>
+    `<img src="${src(g, i, true)}" width="${Math.round(f[1] / 1.94)}" height="${Math.round(f[2] / 1.94)}" alt="${alt(g, i)}" ${i === 0 && primeraEager ? '' : 'loading="lazy"'} decoding="async" draggable="false">`).join('')}</div>
+    <span class="car__n">1 / ${n}</span>
+    <button type="button" class="flecha flecha--izq" aria-label="Foto anterior" disabled>${ICO.izq}</button>
+    <button type="button" class="flecha flecha--der" aria-label="Foto siguiente">${ICO.der}</button>
+    <div class="car__puntos" aria-hidden="true">${F[g].map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>`;
+  const tira = $('.car__tira', caja), cont = $('.car__n', caja), ant = $('.flecha--izq', caja), sig = $('.flecha--der', caja), puntos = $$('.car__puntos i', caja);
+  let i = 0;
+  const ir = (k) => { k = Math.max(0, Math.min(n - 1, k)); tira.scrollTo({ left: k * tira.clientWidth, behavior: 'smooth' }); };
+  const marcar = () => {
+    const k = Math.round(tira.scrollLeft / (tira.clientWidth || 1)); if (k === i) return; i = k;
+    cont.textContent = `${i + 1} / ${n}`; ant.disabled = i === 0; sig.disabled = i === n - 1;
+    puntos.forEach((p, j) => p.classList.toggle('on', j === i));
+  };
+  tira.addEventListener('scroll', marcar, { passive: true });
+  ant.addEventListener('click', (e) => { e.stopPropagation(); ir(i - 1); });
+  sig.addEventListener('click', (e) => { e.stopPropagation(); ir(i + 1); });
+  tira.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); ir(i + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); ir(i - 1); } if (e.key === 'Enter') onAbrir?.(i); });
+  arrastrable(tira, ir);
+  tira.addEventListener('click', () => onAbrir?.(i));
+  return { reset() { tira.scrollLeft = 0; i = -1; marcar(); } };
+}
 
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-const fNum = (f) => Date.UTC(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8, 10)) / 864e5;
-const fDe = (n) => new Date(n * 864e5).toISOString().slice(0, 10);
-const fTxt = (f) => { const d = new Date(fNum(f) * 864e5); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} ${MESES[d.getUTCMonth()]}`; };
-const hoy = kit ? kit.hoy() : new Date().toISOString().slice(0, 10);
-const N = 45;
-const dias = Array.from({ length: N }, (_, k) => fDe(fNum(hoy) + k));
-const st = { a: fDe(fNum(hoy) + 8), b: fDe(fNum(hoy) + 12), hab: null };
+/* ——— VISOR a pantalla completa ——— */
+const visor = $('#visor'), vTira = $('#visorTira'), vMinis = $('#visorMinis');
+let vG = null, vI = 0, vUni = null, vVuelta = null;
+function vMarcar() {
+  const k = Math.round(vTira.scrollLeft / (vTira.clientWidth || 1));
+  vI = Math.max(0, Math.min(F[vG].length - 1, k));
+  $('#visorN').textContent = `${vI + 1} / ${F[vG].length}`;
+  $('#visorAnt').disabled = vI === 0; $('#visorSig').disabled = vI === F[vG].length - 1;
+  $$('button', vMinis).forEach((b, j) => b.setAttribute('aria-current', j === vI));
+  vMinis.children[vI]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+const vIr = (k, suave = true) => { k = Math.max(0, Math.min(F[vG].length - 1, k)); vTira.scrollTo({ left: k * vTira.clientWidth, behavior: suave ? 'smooth' : 'instant' }); };
+function abrirVisor(g, i = 0, { titulo, info = '', uni = null } = {}) {
+  vG = g; vUni = uni; vVuelta = document.activeElement;
+  $('#visorT').textContent = titulo || ALT[g];
+  $('#visorInfo').textContent = info;
+  visor.classList.toggle('con-fechas', !!uni);
+  vTira.innerHTML = F[g].map((f, j) => `<figure><img src="${src(g, j)}" width="${f[1]}" height="${f[2]}" alt="${alt(g, j)}" ${Math.abs(j - i) > 1 ? 'loading="lazy"' : ''} draggable="false"></figure>`).join('');
+  vMinis.innerHTML = F[g].map((_, j) => `<button type="button" aria-label="Ver foto ${j + 1}"><img src="${src(g, j, true)}" alt="" loading="lazy"></button>`).join('');
+  visor.showModal(); html.classList.add('visor-abierto');
+  requestAnimationFrame(() => { vIr(i, false); vMarcar(); });
+}
+vTira.addEventListener('scroll', () => vG && vMarcar(), { passive: true });
+vMinis.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) vIr([...vMinis.children].indexOf(b)); });
+$('#visorAnt').addEventListener('click', () => vIr(vI - 1));
+$('#visorSig').addEventListener('click', () => vIr(vI + 1));
+$('#visorX').addEventListener('click', () => visor.close());
+visor.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); vIr(vI + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); vIr(vI - 1); } });
+visor.addEventListener('close', () => { html.classList.remove('visor-abierto'); vTira.innerHTML = ''; vVuelta?.focus?.({ preventScroll: true }); });
+addEventListener('resize', () => { if (visor.open) vIr(vI, false); }, { passive: true });
+arrastrable(vTira, (k) => vIr(k));
+$('#visorFechas').addEventListener('click', () => { const u = vUni; visor.close(); verFechas(u); });
 
-// tira de noches
-const tira = $('#tira');
-tira.innerHTML = dias.map((f, k) => {
-  const d = new Date(fNum(f) * 864e5);
-  const mesIni = k > 0 && d.getUTCDate() === 1;
-  return `<button type="button" class="dia${mesIni ? ' mes-ini' : ''}" role="option" data-f="${f}" aria-label="${fTxt(f)}"><small>${d.getUTCDate() === 1 || k === 0 ? MESES[d.getUTCMonth()] : DIAS[d.getUTCDay()]}</small><b>${d.getUTCDate()}</b></button>`;
-}).join('');
-let arrastro = false;
-tira.addEventListener('click', (e) => {
-  const b = e.target.closest('.dia'); if (!b || arrastro) return;
-  const f = b.dataset.f;
-  if (!st.a || (st.a && st.b) || f <= st.a) { st.a = f; st.b = null; }
-  else st.b = f;
-  if (st.a && st.b) { cerrarFicha(); ondear(); } else pintar();
+/* ——— DÓNDE DORMIR ——— */
+const UNIS = [
+  { id: 'doble', g: 'doble', sobre: 'La mayoría de los cuartos', nombre: 'Doble con terraza', cap: 2, cama: 'Matrimonial o 2 camas', tiene: 'Terraza al jardín · aire acondicionado · baño privado' },
+  { id: 'junior', g: 'junior', sobre: 'Vista al mar', nombre: 'Suite Junior', cap: 2, cama: 'Cama extragrande', tiene: 'Kitchenette · deck con reposeras · vista al mar' },
+  { id: 'familiar', g: 'familiar', sobre: 'Para la familia', nombre: 'Suite familiar', cap: 5, capTxt: '4 a 5', cama: 'Doble + camas', tiene: 'Cocina · terraza propia con mesa · galería al jardín' },
+];
+const infoUni = (u) => `Hasta ${u.capTxt || u.cap} · ${u.tiene.toLowerCase()}`;
+$('#unis').innerHTML = UNIS.map(u => `<article class="uni" data-cap="${u.cap}" aria-labelledby="u-${u.id}">
+  <div class="car" data-car="${u.id}"></div>
+  <div class="uni__ficha">
+    <p class="uni__sobre" data-sobre>${u.sobre}</p>
+    <h3 id="u-${u.id}">${u.nombre}</h3>
+    <p class="uni__cap"><span>${ICO.pers}Hasta ${u.capTxt || u.cap}</span><span>${ICO.cama}${u.cama}</span></p>
+    <p class="uni__tiene">${u.tiene}</p>
+    <div class="uni__acc"><button type="button" class="link link--btn" data-fotos="${u.id}">Ver las ${F[u.g].length} fotos</button><button type="button" class="btn btn--rojo" data-fechas="${u.id}">Ver fechas</button></div>
+  </div></article>`).join('');
+UNIS.forEach(u => carrusel($(`[data-car="${u.id}"]`), u.g, { onAbrir: (i) => abrirVisor(u.g, i, { titulo: u.nombre, info: infoUni(u), uni: u.id }) }));
+$('#unis').addEventListener('click', (e) => {
+  const f = e.target.closest('[data-fotos]'), v = e.target.closest('[data-fechas]');
+  if (f) { const u = UNIS.find(x => x.id === f.dataset.fotos); abrirVisor(u.g, 0, { titulo: u.nombre, info: infoUni(u), uni: u.id }); }
+  if (v) verFechas(v.dataset.fechas);
 });
-// arrastre con el mouse
-{ let x0 = 0, s0 = 0, abajo = false;
-  tira.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; abajo = true; arrastro = false; x0 = e.clientX; s0 = tira.scrollLeft; });
-  addEventListener('pointermove', (e) => { if (!abajo) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { arrastro = true; tira.classList.add('arrastra'); } tira.scrollLeft = s0 - dx; });
-  addEventListener('pointerup', () => { if (!abajo) return; abajo = false; tira.classList.remove('arrastra'); setTimeout(() => { arrastro = false; }, 0); });
-  tira.addEventListener('dragstart', e => e.preventDefault());
-}
-$$('.flecha').forEach(b => b.addEventListener('click', () => tira.scrollBy({ left: +b.dataset.dir * tira.clientWidth * 0.8, behavior: 'smooth' })));
+$$('.cuantos button').forEach(b => b.addEventListener('click', () => {
+  $$('.cuantos button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const n = +b.dataset.n;
+  $$('.uni').forEach((el, k) => { const u = UNIS[k]; const no = u.cap < n; el.classList.toggle('no-entra', no); $('[data-sobre]', el).textContent = no ? `Para hasta ${u.cap}` : u.sobre; });
+}));
 
-// habitaciones en el plano: 9 arriba / 9 abajo + suites a los costados (desktop); columnas en el celu
-const HABS = E ? E.habitaciones : [];
-const habsBox = $('#habs');
-habsBox.innerHTML = HABS.map(h => `<button type="button" class="hab${h.id.startsWith('s') ? ' suite' : ''}" data-id="${h.id}">${h.id.startsWith('s') ? 'Suite ' + h.id.slice(1) : h.id.slice(1)}</button>`).join('');
-function ubicarHabs() {
-  const m = celu.matches;
-  HABS.forEach((h, k) => {
-    const b = habsBox.children[k]; let x, y, w, hh, lado;
-    if (h.id === 'sA') { [x, y, w, hh, lado] = m ? [30, 1.6, 40, 8.6, 'n'] : [1.4, 34, 9.5, 32, 'o']; }
-    else if (h.id === 'sB') { [x, y, w, hh, lado] = m ? [30, 89.8, 40, 8.6, 's'] : [89.1, 34, 9.5, 32, 'e']; }
-    else {
-      const n = +h.id.slice(1) - 1, fila = n < 9 ? 0 : 1, j = n % 9;
-      if (m) { w = 15; hh = 8; x = fila ? 83 : 2; y = 11.6 + j * 8.5; lado = fila ? 'e' : 'o'; }
-      else { w = 7.8; hh = 15.5; x = 13 + j * 8.4; y = fila ? 81.5 : 3; lado = fila ? 's' : 'n'; }
-    }
-    Object.assign(b.style, { '--x': x + '%' }); b.style.setProperty('--x', x + '%'); b.style.setProperty('--y', y + '%'); b.style.setProperty('--w', w + '%'); b.style.setProperty('--h', hh + '%'); b.dataset.lado = lado;
-  });
+/* ——— WOW: el poste ——— */
+const PLANES = [
+  { id: 'desayuno', g: 'desayuno', t: 'Desayuno', s: 'en el jardín', c: '#C8102E', dist: 'En el jardín · todas las mañanas', h: 'Desayuno completo', txt: 'Frutas, mermeladas caseras, pan y jugos, en las mesas del jardín o al lado de la pileta.' },
+  { id: 'pileta', g: 'pileta', t: 'Pileta', s: 'acá nomás', c: '#0F6670', dist: 'En el medio de la posada', h: 'La pileta', txt: 'Rodeada de jardín, sombrillas y reposeras. Abierta en temporada, y de noche se prende verde.' },
+  { id: 'mansa', g: 'mansa', t: 'Playa Mansa', s: '150 m', c: '#2E5E8C', dist: 'A 150 m · caminando', h: 'La playa Mansa', txt: 'La playa calma de la bahía, con los barcos de los pescadores. Se llega en un par de minutos.' },
+  { id: 'faro', g: 'faro', t: 'El faro', s: 'a pie', c: '#8A3A33', dist: 'En la punta del pueblo · a pie', h: 'El faro', txt: 'El faro de José Ignacio, sobre las piedras. Al atardecer el cielo se prende entero.' },
+  { id: 'brava', g: 'brava', t: 'Playa Brava', s: 'a pie', c: '#3F6B3A', dist: 'Del otro lado de la punta · a pie', h: 'La playa Brava', txt: 'Olas, médanos y kilómetros de arena para caminar del lado del océano.' },
+  { id: 'laguna', g: 'laguna', t: 'La laguna', s: 'en bici', c: '#8A5A12', dist: 'En bici · la posada alquila', h: 'La laguna José Ignacio', txt: 'Agua quieta, kitesurf y atardeceres. Se llega en bici por los caminos del pueblo.' },
+  { id: 'puesto', g: 'puesto', t: 'Puesto Paradiso', s: '20:00 hs', c: '#0E1B2C', dist: 'En la posada · desde las 20:00 hs', h: 'Puesto Paradiso', txt: 'El bar de la posada: platos de mar, vinos y cócteles bajo las luces del jardín, todos los días.' },
+];
+const palo = $('#palo'), postal = $('#postal'), poste = $('#poste');
+const angosto = matchMedia('(max-width: 1199px)');
+palo.innerHTML = PLANES.map((p, k) => `<button type="button" class="tabla tabla--${k % 2 ? 'i' : 'd'}" role="tab" id="t-${p.id}" aria-selected="false" aria-controls="postal" style="--c1:${p.c};top:${20 + k * (angosto.matches ? 78 : 82)}px" data-plan="${p.id}">${p.t} <small>${p.s}</small></button>`).join('');
+const ubicarTablas = () => $$('.tabla', palo).forEach((b, k) => b.style.top = `${20 + k * (angosto.matches ? 78 : 82)}px`);
+angosto.addEventListener('change', ubicarTablas);
+const pCar = { r: null };
+let planActual = null;
+function verPlan(id, { animar = true, foco = false } = {}) {
+  const p = PLANES.find(x => x.id === id); if (!p) return;
+  planActual = p;
+  $$('.tabla', palo).forEach(b => { const on = b.dataset.plan === id; b.setAttribute('aria-selected', on); if (on && animar) { b.classList.remove('mece'); void b.offsetWidth; b.classList.add('mece'); } });
+  pCar.r = carrusel($('#postalCar'), p.g, { onAbrir: (i) => abrirVisor(p.g, i, { titulo: p.h, info: p.dist }) });
+  $('#postalDist').textContent = p.dist; $('#postalT').textContent = p.h; $('#postalTxt').textContent = p.txt;
+  $('#postalVer').textContent = `Ver las ${F[p.g].length} fotos`;
+  $('#postalN').textContent = `${PLANES.indexOf(p) + 1} de ${PLANES.length} planes`;
+  postal.setAttribute('aria-labelledby', `t-${p.id}`);
+  postal.hidden = false; poste.classList.add('abierta');
+  if (animar) { postal.classList.remove('entra'); void postal.offsetWidth; postal.classList.add('entra'); }
+  if (foco) $('#postalX').focus({ preventScroll: true });
 }
-ubicarHabs(); celu.addEventListener('change', ubicarHabs);
+function cerrarPostal() { postal.hidden = true; poste.classList.remove('abierta'); const t = $(`#t-${planActual?.id}`); t?.setAttribute('aria-selected', 'false'); t?.focus({ preventScroll: true }); }
+palo.addEventListener('click', (e) => { const b = e.target.closest('.tabla'); if (b) verPlan(b.dataset.plan, { foco: angosto.matches }); });
+$('#postalX').addEventListener('click', cerrarPostal);
+$('#postalVer').addEventListener('click', () => planActual && abrirVisor(planActual.g, 0, { titulo: planActual.h, info: planActual.dist }));
+postal.addEventListener('animationend', () => postal.classList.remove('entra'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && angosto.matches && !postal.hidden && !visor.open && !document.querySelector('.kit-pop')) cerrarPostal(); });
+document.addEventListener('click', (e) => { if (!angosto.matches || postal.hidden || visor.open || e.target.closest('.postal, .tabla, dialog, [role=dialog]')) return; cerrarPostal(); });
+// en desktop la postal arranca colgada del desayuno; en el celu, cerrada con invitación
+if (!angosto.matches) verPlan('desayuno', { animar: false });
+angosto.addEventListener('change', () => { if (!angosto.matches && postal.hidden) verPlan(planActual?.id || 'desayuno', { animar: false }); });
+// el link del hero al Puesto abre esa tabla
+$$('[data-plan="puesto"]').forEach(a => a.tagName === 'A' && a.addEventListener('click', () => setTimeout(() => verPlan('puesto'), 500)));
+// invitación: las tablas se mecen una vez al entrar
+new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); $$('.tabla', palo).forEach((b, k) => setTimeout(() => { if (b.getAttribute('aria-selected') === 'true') return; b.style.setProperty('--rot', k % 2 && !angosto.matches ? '2deg' : '-2deg'); b.classList.add('mece'); setTimeout(() => { b.style.removeProperty('--rot'); }, 900); }, 500 + k * 110)); }, { threshold: 0.4 }).observe(palo);
+palo.addEventListener('animationend', (e) => e.target.classList.remove('mece'));
 
-function libre(id) {
-  if (!E || !st.a || !st.b) return true;
-  const occ = E.ocupadas(id);
-  for (let n = fNum(st.a); n < fNum(st.b); n++) if (occ.has(fDe(n))) return false;
-  return true;
+/* ——— LA CASA ——— */
+const LUGARES = [['pileta', 'Pileta'], ['jardin', 'Jardín y galerías'], ['desayuno', 'Desayuno'], ['puesto', 'Puesto Paradiso']];
+const mos = $('#mosaico'), lugares = $('#lugares');
+lugares.innerHTML = LUGARES.map(([g, t], k) => `<button type="button" class="lugar" role="tab" aria-selected="${!k}" aria-controls="mosaico" data-g="${g}">${t}<sup>${F[g].length}</sup></button>`).join('');
+mos.setAttribute('role', 'tabpanel');
+let gCasa = 'pileta';
+function pintarCasa(g) {
+  gCasa = g; const n = F[g].length;
+  mos.innerHTML = F[g].slice(0, 5).map((f, i) => `<button type="button" data-i="${i}" aria-label="Ver ${alt(g, i).toLowerCase()}"><img src="${src(g, i, i > 0)}" width="${f[1]}" height="${f[2]}" alt="" loading="lazy" decoding="async">${i === 4 && n > 5 ? `<span class="mosaico__mas">Ver las ${n}<br>fotos</span>` : ''}</button>`).join('');
+  $('#casaTodas').textContent = `Ver las ${n} fotos`;
 }
-function pintar() {
-  $$('.dia', tira).forEach(b => {
-    const f = b.dataset.f;
-    b.classList.toggle('ext', f === st.a || f === st.b);
-    b.classList.toggle('en-rango', !!(st.a && st.b && f > st.a && f < st.b));
-    b.setAttribute('aria-selected', f === st.a || f === st.b ? 'true' : 'false');
-  });
-  let libres = 0;
-  $$('.hab', habsBox).forEach(b => {
-    const ok = libre(b.dataset.id); if (ok) libres++;
-    b.classList.toggle('libre', !!(st.a && st.b) && ok);
-    b.classList.toggle('ocu', !ok);
-    b.classList.toggle('sel', b.dataset.id === st.hab);
-    b.setAttribute('aria-label', `${b.dataset.id.startsWith('s') ? 'Suite familiar ' + b.dataset.id.slice(1) : 'Habitación ' + b.dataset.id.slice(1)}: ${ok ? 'libre' : 'ocupada'}`);
-  });
-  const r = $('#resumen');
-  if (st.a && st.b) { const n = fNum(st.b) - fNum(st.a); r.innerHTML = `<span>${fTxt(st.a)} → ${fTxt(st.b)}</span> · <span>${n} noches · <em>${libres} libres</em></span>`; }
-  else r.innerHTML = `<span>Llegada ${fTxt(st.a)}</span> · <span><em>ahora tocá la salida</em></span>`;
-  const inv = $('#invita'); if (inv && ficha.hidden) { inv.textContent = st.b ? 'Tocá una habitación con luz' : 'Elegí la noche de salida'; inv.classList.remove('fuera'); }
-}
-
-function ondear() {
-  const pil = $('.mapa__pileta'), mapa = $('#mapa'); pintar();
-  const c = pil.getBoundingClientRect(), cx = c.left + c.width / 2, cy = c.top + c.height / 2, diag = Math.hypot(mapa.clientWidth, mapa.clientHeight) / 2;
-  pil.classList.remove('ondea'); void pil.offsetWidth; pil.classList.add('ondea');
-  $$('.hab.libre', habsBox).forEach(b => { const r = b.getBoundingClientRect(); const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy) / diag; b.style.setProperty('--dl', (0.1 + d * 0.55).toFixed(2) + 's'); b.classList.remove('moja'); void b.offsetWidth; b.classList.add('moja'); });
-}
-// ficha sobre el plano
-const ficha = $('#ficha');
-function abrirFicha(id) {
-  const h = HABS.find(x => x.id === id); if (!h) return;
-  st.hab = id; pintar();
-  const n = fNum(st.b) - fNum(st.a);
-  const q = E.cotizar(id, st.a, st.b);
-  $('#fichaImg').src = h.foto; $('#fichaImg').alt = 'Foto de ' + h.nombre;
-  $('#fichaNum').textContent = id.startsWith('s') ? 'Suite familiar' : 'Habitación doble';
-  $('#ficha-t').textContent = h.nombre;
-  $('#fichaD').textContent = h.descripcion;
-  $('#fichaNoches').textContent = `${n} noches`;
-  $('#fichaTotal').textContent = q && q.total != null ? usd(q.total) : 'Tarifa a consultar';
-  $('#fichaCta').textContent = id.startsWith('s') ? 'Consultar la suite' : `Reservar la ${id.slice(1)}`;
-  ficha.hidden = false; ficha.style.animation = 'none'; void ficha.offsetWidth; ficha.style.animation = '';
-  $('#invita').classList.add('fuera');
-  requestAnimationFrame(() => { const r = ficha.getBoundingClientRect(); if (r.bottom > innerHeight - 12 || r.top < 70) ficha.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
-}
-function cerrarFicha() { ficha.hidden = true; st.hab = null; pintar(); }
-habsBox.addEventListener('click', (e) => {
-  const b = e.target.closest('.hab'); if (!b || b.classList.contains('ocu') || !st.b) return;
-  abrirFicha(b.dataset.id);
+pintarCasa('pileta');
+lugares.addEventListener('click', (e) => {
+  const b = e.target.closest('.lugar'); if (!b || b.dataset.g === gCasa) return;
+  $$('.lugar', lugares).forEach(x => x.setAttribute('aria-selected', x === b));
+  mos.classList.add('cambia'); setTimeout(() => { pintarCasa(b.dataset.g); requestAnimationFrame(() => mos.classList.remove('cambia')); }, 220);
 });
-$('#fichaX').addEventListener('click', cerrarFicha);
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ficha.hidden) cerrarFicha(); });
-document.addEventListener('click', (e) => { if (ficha.hidden || e.target.closest('.ficha, .hab, [role=dialog], dialog')) return; cerrarFicha(); });
-$('#fichaCta').addEventListener('click', () => E && E.abrir({ habitacion: st.hab, llegada: st.a, salida: st.b }));
+const tituloCasa = () => LUGARES.find(x => x[0] === gCasa)[1];
+mos.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) abrirVisor(gCasa, +b.dataset.i, { titulo: tituloCasa() }); });
+$('#casaTodas').addEventListener('click', () => abrirVisor(gCasa, 0, { titulo: tituloCasa() }));
 
-pintar();
-requestAnimationFrame(() => { const d = tira.querySelector(`[data-f="${st.a}"]`); if (d) tira.scrollLeft = d.offsetLeft - tira.offsetLeft - 8; });
-// invitación: las libres laten de a una cuando el plano entra en pantalla
-new IntersectionObserver(([e], o) => {
-  if (!e.isIntersecting) return; o.disconnect();
-  $$('.hab.libre', habsBox).slice(0, 8).forEach((b, k) => setTimeout(() => { b.classList.add('invita'); b.addEventListener('animationend', () => b.classList.remove('invita'), { once: true }); }, 600 + k * 140));
-}, { threshold: 0.4 }).observe($('#mapa'));
+/* ——— la píldora del panel no tapa el hero, el poste ni el pie ——— */
+{ const vis = new Map();
+  const obs = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); html.classList.toggle('pill-fuera', [...vis.values()].some(Boolean)); }, { threshold: 0.05 });
+  [$(`.hero-${HERO}`), poste, $('.pie'), $('.llegar__acc'), ...$$('.uni__acc'), $('#mosaico')].forEach(el => el && obs.observe(el)); }
+
+/* ——— reserva: el popup de estadías del kit, sale por WhatsApp ——— */
+kit = await initKit({ config: 'cliente.json', imagenes: { lqip: 'img/lqip.json' } }).catch(e => { console.error(e); return null; });
+function verFechas(id) {
+  if (kit?.estadias) kit.estadias.abrir({ habitacion: id });
+  else open(`https://wa.me/59891754778?text=${encodeURIComponent('Hola, quiero consultar fechas en Paradiso')}`, '_blank', 'noopener');
+}
